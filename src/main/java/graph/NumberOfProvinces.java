@@ -22,7 +22,8 @@ public final class NumberOfProvinces {
      * and explore all reachable cities.
      * <p>
      * Time: O(n²) — each cell in the matrix visited at most once.
-     * Space: O(n) — visited array + stack hold at most n cities.
+     * Space: O(n²) worst case — visited is O(n), and marking on pop can leave duplicate city
+     * entries on the stack.
      *
      * @param isConnected adjacency matrix
      * @return number of provinces
