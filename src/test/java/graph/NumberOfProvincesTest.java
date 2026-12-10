@@ -73,6 +73,18 @@ class NumberOfProvincesTest {
     }
 
     @Test
+    void unionFindMergesLowerRankFirstRoot() {
+        int[][] isConnected = {
+                {1, 0, 1, 1},
+                {0, 1, 0, 1},
+                {1, 0, 1, 0},
+                {1, 1, 0, 1}
+        };
+        assertEquals(1, NumberOfProvinces.findCircleNumDFS(isConnected));
+        assertEquals(1, NumberOfProvinces.findCircleNumUnionFind(isConnected));
+    }
+
+    @Test
     void nullInput() {
         assertEquals(0, NumberOfProvinces.findCircleNumDFS(null));
         assertEquals(0, NumberOfProvinces.findCircleNumUnionFind(null));
